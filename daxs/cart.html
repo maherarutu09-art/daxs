@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart | Unique Fashion Point</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Unique <span>Fashion Point</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="account.html">Account</a>
+      <a href="cart.html" class="cart-link">Cart <span class="badge">0</span></a>
+    </nav>
+  </header>
+
+  <div class="cart-wrap">
+    <div>
+      <div class="cart-title">
+        <div class="order-animation cart-order-animation" data-order-animation="animations/shopping-cart.json" data-autoplay="true" aria-hidden="true"></div>
+        <h2 class="section-title reveal">Your Cart</h2>
+        <button class="sound-toggle" id="order-sound-toggle" type="button" aria-pressed="true">Sound effects: On</button>
+      </div>
+      <div id="cart-items"></div>
+
+      <form class="checkout-form reveal" id="order-form" style="margin-top:30px">
+        <h3>Delivery details</h3>
+        <label for="name">Full name *</label>
+        <input id="name" name="name" required placeholder="Your full name">
+        <div class="grid2">
+          <div>
+            <label for="phone">WhatsApp number *</label>
+            <input id="phone" name="phone" type="tel" required value="+91 " pattern="\+?[0-9 ]{10,15}" title="Enter a valid WhatsApp number, e.g. +91 98765 43210" placeholder="+91 98xxxxxxxx">
+          </div>
+          <div>
+            <label for="email">Email (optional)</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com">
+          </div>
+        </div>
+        <label for="address">Full address *</label>
+        <textarea id="address" name="address" required placeholder="House no., street, area, landmark">First Floor, Punjab National Bank, F/9, Above Kabir Complex, Near Bus Station, Saraswati Society, Kalupur, Balasinor, Gujarat 388255, India</textarea>
+        <p class="hint">Shop address is prefilled. Replace it with your delivery address and choose your location on the map.</p>
+        <div class="grid2">
+          <div>
+            <label for="city">City *</label>
+            <input id="city" name="city" required value="Balasinor">
+          </div>
+          <div>
+            <label for="state">State</label>
+            <input id="state" name="state" value="Gujarat">
+          </div>
+        </div>
+        <div class="grid2">
+          <div>
+            <label for="pincode">Pincode *</label>
+            <input id="pincode" name="pincode" required pattern="[0-9]{5,6}" value="388255">
+          </div>
+        </div>
+        <div class="location-picker">
+          <div class="location-picker-head">
+            <label for="delivery-map">Choose delivery location on map</label>
+            <button class="btn btn-outline location-button" id="use-location" type="button">Use my location</button>
+            <div class="map-loading-state" id="map-loading-state" hidden>
+              <div class="order-animation map-loading-animation" data-order-animation="animations/loading.json" aria-hidden="true"></div>
+              <span>Finding your address…</span>
+            </div>
+          </div>
+          <div id="delivery-map" role="application" aria-label="Map for choosing delivery location"></div>
+          <p class="hint" id="map-status" aria-live="polite">Click the map to set your delivery location. Map lookup is provided by OpenStreetMap.</p>
+        </div>
+        <div class="payment-options" id="payment-options">
+          <h3>Payment</h3>
+          <label class="payment-choice">
+            <input type="radio" name="paymentMethod" value="whatsapp" checked>
+            Confirm payment with the shop on WhatsApp
+          </label>
+          <label class="payment-choice" id="bank-transfer-choice" hidden>
+            <input type="radio" name="paymentMethod" value="bank_transfer">
+            Bank transfer / UPI (manual confirmation)
+          </label>
+          <div class="bank-payment-details" id="bank-payment-details" hidden>
+            <div id="bank-payment-text"></div>
+            <img id="bank-payment-qr" alt="Shop payment QR code" hidden>
+            <p class="hint">After paying, send your payment screenshot on WhatsApp. The shop must verify the transfer before confirming your order.</p>
+            <img class="order-security-art" src="animations/order-security.svg" alt="" aria-hidden="true">
+          </div>
+        </div>
+        <label for="note">Order note (optional)</label>
+        <input id="note" name="note" placeholder="Size help, gift message, etc.">
+        <button class="btn btn-wa btn-block send-btn" id="send-btn" type="submit">Send order on WhatsApp</button>
+        <p class="hint">Your order is saved and the summary opens in WhatsApp. Send the message to confirm your order.</p>
+        <p class="hint" id="order-sound-status" role="status" aria-live="polite" hidden></p>
+        <div class="order-success" id="order-success" role="status" aria-live="polite" hidden>
+          <div class="order-animation order-success-animation" data-order-animation="animations/bouncing-icons.json" data-trigger="success" aria-hidden="true"></div>
+          <div>
+            <strong id="order-success-title"></strong>
+            <p>Your order is saved. Send the WhatsApp message to the shop to confirm it.</p>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="summary" id="summary">
+      <div class="summary-title">
+        <h3>Order Summary</h3>
+        <div class="order-animation summary-order-animation" data-order-animation="animations/bouncing-icons.json" data-autoplay="true" aria-hidden="true"></div>
+      </div>
+      <div class="row"><span>Subtotal</span><span id="subtotal">₹0.00</span></div>
+      <div class="row"><span>Shipping</span><span id="shipping">Free</span></div>
+      <div class="row total"><span>Total</span><span id="total">₹0.00</span></div>
+      <p class="hint" id="shipping-hint">Delivery to Balasinor (388255): ₹10. Other locations: ₹9.99 under ₹100; free over ₹100.</p>
+    </div>
+  </div>
+
+  <audio id="order-feedback-sound" src="sounds/order-address-complete.mp3" preload="auto"></audio>
+
+  <footer>
+    <div class="copy">© 2026 Unique Fashion Point. All rights reserved.</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/branding.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner | Unique Fashion Point</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Unique <span>Fashion Point</span></a>
+    <nav>
+      <a href="index.html">Store</a>
+    </nav>
+  </header>
+
+  <div class="owner-login" id="login-box">
+    <h2>Owner login</h2>
+    <form id="owner-form">
+      <label for="owner-pass">Password</label>
+      <input id="owner-pass" type="password" required>
+      <button class="btn btn-block" style="margin-top:18px" type="submit">Open dashboard</button>
+    </form>
+    <p class="msg" id="owner-msg"></p>
+  </div>
+
+  <div class="owner-dash" id="dash" hidden>
+    <div class="dash-head">
+      <h2 class="section-title">Orders</h2>
+      <button class="btn btn-outline" id="logout">Log out</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><span id="st-total">0</span><small>Total orders</small></div>
+      <div class="stat"><span id="st-new">0</span><small>New orders</small></div>
+      <div class="stat"><span id="st-rev">₹0.00</span><small>Revenue</small></div>
+    </div>
+    <div id="orders"></div>
+  </div>
+
+  <footer>
+    <div class="copy">© 2026 Unique Fashion Point. All rights reserved.</div>
+  </footer>
+
+  <script src="js/branding.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

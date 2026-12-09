@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account | Unique Fashion Point</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Unique <span>Fashion Point</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="cart.html" class="cart-link">Cart <span class="badge">0</span></a>
+    </nav>
+  </header>
+
+  <main class="account-page">
+    <section class="form-box account-login" id="account-login">
+      <h2 id="auth-title">Login</h2>
+      <form id="auth-form" data-mode="login">
+        <div id="name-row" hidden>
+          <label for="auth-name">Full name</label>
+          <input id="auth-name" type="text" name="name" autocomplete="name">
+        </div>
+        <div id="email-row" hidden>
+          <label for="auth-email">Email</label>
+          <input id="auth-email" type="email" name="email" autocomplete="email">
+        </div>
+        <div id="birth-row" hidden>
+          <label for="auth-birth">Date of birth</label>
+          <input id="auth-birth" type="date" name="birthDate">
+        </div>
+        <div id="login-id-row">
+          <label for="auth-login-id">Email or phone number</label>
+          <input id="auth-login-id" type="text" name="loginId" autocomplete="username" required>
+        </div>
+        <div id="phone-row" hidden>
+          <label for="auth-phone">Phone number</label>
+          <input id="auth-phone" type="tel" name="phone" autocomplete="tel" placeholder="+91 98765 43210" pattern="\+?[0-9 ]{8,20}" title="Enter a valid phone number">
+        </div>
+        <label for="auth-password">Password</label>
+        <div class="password-control">
+          <input id="auth-password" type="password" name="password" autocomplete="current-password" required>
+          <button class="password-toggle" id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+        <button class="btn btn-block" id="auth-submit" style="margin-top:20px" type="submit">Log In</button>
+      </form>
+      <p class="msg" id="auth-msg" aria-live="polite"></p>
+      <p class="account-links"><a href="#" id="forgot-password">Forgot password?</a></p>
+      <p class="switch"><span id="switch-text">New here?</span> <a href="#" id="toggle-mode">Create an account</a></p>
+
+      <form class="reset-form" id="reset-form" hidden>
+        <h3>Reset password</h3>
+        <p class="hint">Enter the phone number on your account. Phone OTP delivery needs to be connected to an SMS authentication service.</p>
+        <label for="reset-phone">Phone number</label>
+        <input id="reset-phone" name="phone" type="tel" autocomplete="tel" required placeholder="+91 98765 43210">
+        <button class="btn btn-outline btn-block" id="send-reset-otp" type="button">Send OTP</button>
+        <label for="reset-otp">OTP</label>
+        <input id="reset-otp" name="otp" inputmode="numeric" autocomplete="one-time-code" required>
+        <label for="reset-new-password">New password</label>
+        <input id="reset-new-password" name="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+        <button class="btn btn-block" type="submit">Change password</button>
+        <p class="msg" id="reset-msg" aria-live="polite"></p>
+        <button class="text-button" id="back-to-login" type="button">Back to login</button>
+      </form>
+    </section>
+
+    <section class="account-dashboard" id="account-dashboard" hidden>
+      <div class="account-heading">
+        <div>
+          <p class="account-eyebrow">MY ACCOUNT</p>
+          <h1>Hello, <span id="account-name"></span></h1>
+          <p>Manage your details and keep an eye on your orders.</p>
+        </div>
+        <button class="text-button" id="account-logout" type="button">Log out</button>
+      </div>
+      <div class="account-layout">
+        <aside class="account-sidebar" aria-label="Account navigation">
+          <button class="account-tab active" type="button" data-account-tab="profile">My profile</button>
+          <button class="account-tab" type="button" data-account-tab="address">My address</button>
+          <button class="account-tab" type="button" data-account-tab="wishlist">My wishlist</button>
+          <button class="account-tab" type="button" data-account-tab="orders">My orders</button>
+        </aside>
+
+        <div class="account-content">
+          <section class="account-panel active" data-account-panel="profile">
+            <h2>Personal information</h2>
+            <form id="profile-form" class="account-form">
+              <div class="account-form-grid">
+                <div>
+                  <label for="profile-name">Name</label>
+                  <input id="profile-name" name="name" autocomplete="name" required>
+                </div>
+                <div>
+                  <label for="profile-phone">Phone number</label>
+                  <input id="profile-phone" name="phone" type="tel" autocomplete="tel">
+                </div>
+                <div>
+                  <label for="profile-email">Email</label>
+                  <input id="profile-email" name="email" type="email" autocomplete="email" required>
+                </div>
+                <div>
+                  <label for="profile-birth">Date of birth</label>
+                  <input id="profile-birth" name="birthDate" type="date">
+                </div>
+              </div>
+              <button class="btn" type="submit">Save personal information</button>
+              <p class="msg" id="profile-msg" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="account-panel" data-account-panel="address" hidden>
+            <h2>My address</h2>
+            <p class="account-intro">Save your preferred delivery address for your next order.</p>
+            <form id="address-form" class="account-form">
+              <label for="saved-address">Street address</label>
+              <textarea id="saved-address" name="address" autocomplete="street-address" rows="3"></textarea>
+              <div class="account-form-grid">
+                <div>
+                  <label for="saved-city">City</label>
+                  <input id="saved-city" name="city" autocomplete="address-level2">
+                </div>
+                <div>
+                  <label for="saved-state">State</label>
+                  <input id="saved-state" name="state" autocomplete="address-level1">
+                </div>
+                <div>
+                  <label for="saved-pincode">Pincode</label>
+                  <input id="saved-pincode" name="pincode" inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{5,6}">
+                </div>
+              </div>
+              <button class="btn" type="submit">Save address</button>
+              <p class="msg" id="address-msg" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="account-panel" data-account-panel="wishlist" hidden>
+            <h2>My wishlist</h2>
+            <p class="account-intro">Your saved styles are collected here.</p>
+            <div class="grid account-wishlist-grid" id="account-wishlist"></div>
+          </section>
+
+          <section class="account-panel" data-account-panel="orders" hidden>
+            <h2>My orders</h2>
+            <p class="account-intro">Track the latest status of your orders.</p>
+            <div id="account-orders"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="copy">© 2026 Unique Fashion Point. All rights reserved.</div>
+  </footer>
+
+  <script src="js/branding.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

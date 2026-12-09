@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Upload product | Unique Fashion Point</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Unique <span>Fashion Point</span></a>
+    <nav>
+      <a href="index.html">Store</a>
+      <a href="admin.html">Admin</a>
+    </nav>
+  </header>
+
+  <main class="upload-page">
+    <section class="upload-card" id="auth-required" hidden>
+      <h1>Admin sign-in required</h1>
+      <p>Sign in to the admin page before uploading a product.</p>
+      <a class="btn" href="admin.html">Go to admin</a>
+    </section>
+
+    <section class="upload-card" id="upload-page" hidden>
+      <a class="upload-back" href="admin.html">← Back to admin</a>
+      <h1>Upload a product</h1>
+      <p class="upload-intro">Add one product photo and its details. It will show in the matching store category.</p>
+
+      <form id="product-form" class="upload-form">
+        <label for="product-name">Product name *</label>
+        <input id="product-name" name="name" required maxlength="80" placeholder="e.g. Classic zip hoodie">
+
+        <div class="upload-grid">
+          <div>
+            <label for="product-category">Category *</label>
+            <select id="product-category" name="category" required>
+              <option>Hoodies</option>
+              <option>T-Shirts</option>
+              <option>Shirts</option>
+              <option>Pants</option>
+            </select>
+          </div>
+          <div>
+            <label for="product-price">Price (₹) *</label>
+            <input id="product-price" name="price" type="number" min="0.01" step="0.01" required placeholder="999">
+          </div>
+        </div>
+
+        <div class="upload-grid">
+          <div>
+            <label for="product-old-price">Old price (₹, optional)</label>
+            <input id="product-old-price" name="old" type="number" min="0.01" step="0.01" placeholder="1299">
+          </div>
+          <div>
+            <label for="product-sizes">Sizes *</label>
+            <input id="product-sizes" name="sizes" required value="S, M, L, XL" placeholder="S, M, L, XL">
+          </div>
+        </div>
+
+        <label for="product-description">Description *</label>
+        <textarea id="product-description" name="description" required maxlength="400" placeholder="A short description of the product"></textarea>
+
+        <label for="product-photo">Product photo *</label>
+        <input id="product-photo" name="photo" type="file" accept="image/*" required>
+        <p class="hint">Choose one image. It is resized to fit browser storage before saving.</p>
+        <div class="upload-preview" id="photo-preview" hidden>
+          <img id="preview-image" alt="Selected product preview">
+        </div>
+
+        <button class="btn btn-block upload-submit" type="submit">Save product</button>
+        <p class="msg" id="upload-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="upload-card" id="color-variants" hidden>
+      <a class="upload-back" href="#color-variants">Manage product colors</a>
+      <h1>Upload a color photo</h1>
+      <p class="upload-intro">Choose the exact product and color shown in your photo. Only saved color photos will appear as options in the store.</p>
+
+      <form id="variant-form" class="upload-form">
+        <label for="variant-product">Product *</label>
+        <select id="variant-product" name="product" required></select>
+
+        <label for="variant-color">Color name *</label>
+        <input id="variant-color" name="color" required maxlength="40" placeholder="e.g. Navy Blue">
+
+        <label for="variant-photo">Matching product photo *</label>
+        <input id="variant-photo" name="photo" type="file" accept="image/*" required>
+        <p class="hint">Use a photo that genuinely shows this product in the named color. Images are resized to fit browser storage.</p>
+        <div class="upload-preview" id="variant-preview" hidden>
+          <img id="variant-preview-image" alt="Selected color photo preview">
+        </div>
+
+        <button class="btn btn-block upload-submit" type="submit">Save color photo</button>
+        <p class="msg" id="variant-message" aria-live="polite"></p>
+      </form>
+
+      <div class="variant-list" id="variant-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="copy">© 2026 Unique Fashion Point. All rights reserved.</div>
+  </footer>
+
+  <script src="js/branding.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/product-upload.js"></script>
+</body>
+</html>

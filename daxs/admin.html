@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin | Unique Fashion Point</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Unique <span>Fashion Point</span></a>
+    <nav><a href="index.html">Store</a></nav>
+  </header>
+
+  <div class="owner-login" id="login-box">
+    <h2>Admin login</h2>
+    <form id="admin-form">
+      <label for="admin-pass">Password</label>
+      <input id="admin-pass" type="password" required>
+      <button class="btn btn-block" style="margin-top:18px" type="submit">Log in</button>
+    </form>
+    <p class="msg" id="admin-msg"></p>
+  </div>
+
+  <div class="owner-dash" id="dash" hidden>
+    <div class="dash-head">
+      <h2 class="section-title">Order Management</h2>
+      <div class="head-actions">
+        <a class="btn btn-outline" href="product-upload.html">Upload product</a>
+        <a class="btn btn-outline" href="product-upload.html#color-variants">Manage color photos</a>
+        <button class="btn btn-outline" id="export">Export CSV</button>
+        <button class="btn btn-outline" id="logout">Log out</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span id="st-total">0</span><small>Total orders</small></div>
+      <div class="stat"><span id="st-new">0</span><small>New</small></div>
+      <div class="stat"><span id="st-open">0</span><small>In progress (Packed / Shipped)</small></div>
+      <div class="stat"><span id="st-done">0</span><small>Delivered</small></div>
+      <div class="stat"><span id="st-rev">₹0.00</span><small>Revenue</small></div>
+    </div>
+
+    <section class="admin-settings" id="store-settings">
+      <h2>Store settings</h2>
+      <p class="settings-intro">Update storefront details, location, payment instructions, and colors. Settings are saved in this browser.</p>
+      <form id="settings-form" class="settings-form">
+        <div class="settings-section">
+          <h3>Store logo</h3>
+          <label for="store-logo">Upload logo image</label>
+          <input id="store-logo" type="file" accept="image/*">
+          <div class="settings-logo-preview" id="logo-preview-wrap" hidden>
+            <img id="logo-preview" alt="Store logo preview">
+          </div>
+          <button class="btn btn-outline small" id="remove-logo" type="button">Use text logo</button>
+          <p class="hint">Use a small image (under 1.5 MB). Saved in this browser.</p>
+        </div>
+
+        <div class="settings-section">
+          <h3>Website colors</h3>
+          <p class="hint">Suggested fashion palettes: Violet &amp; forest, Ocean teal, Berry &amp; rose, or Indigo &amp; sky.</p>
+          <div class="theme-options" id="theme-options">
+            <label class="theme-option">
+              <input type="radio" name="theme" value="violet">
+              <span class="theme-swatch theme-violet"></span><span>Violet &amp; forest</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="ocean">
+              <span class="theme-swatch theme-ocean"></span><span>Ocean teal</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="berry">
+              <span class="theme-swatch theme-berry"></span><span>Berry &amp; rose</span>
+            </label>
+            <label class="theme-option">
+              <input type="radio" name="theme" value="indigo">
+              <span class="theme-swatch theme-indigo"></span><span>Indigo &amp; sky</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Shop location</h3>
+          <div class="settings-grid">
+            <div class="settings-full">
+              <label for="shop-address">Shop address</label>
+              <textarea id="shop-address" name="shopAddress" rows="3" maxlength="300">First Floor, Punjab National Bank, F/9, Above Kabir Complex, Near Bus Station, Saraswati Society, Kalupur, Balasinor, Gujarat 388255</textarea>
+            </div>
+            <div class="settings-full">
+              <label for="shop-map-url">Google Maps link</label>
+              <input id="shop-map-url" name="shopMapUrl" type="url" maxlength="500" value="https://maps.app.goo.gl/Dkpk3J68vm6SPSeH6" placeholder="https://maps.app.goo.gl/...">
+            </div>
+            <div>
+              <label for="shop-city">City</label>
+              <input id="shop-city" name="shopCity" maxlength="80" value="Balasinor">
+            </div>
+            <div>
+              <label for="shop-state">State</label>
+              <input id="shop-state" name="shopState" maxlength="80" value="Gujarat">
+            </div>
+            <div>
+              <label for="shop-pincode">Pincode</label>
+              <input id="shop-pincode" name="shopPincode" maxlength="6" pattern="[0-9]{5,6}" value="388255">
+            </div>
+            <div>
+              <label for="shop-latitude">Map latitude</label>
+              <input id="shop-latitude" name="shopLatitude" type="number" step="any" min="-90" max="90" value="22.9561711" required>
+            </div>
+            <div>
+              <label for="shop-longitude">Map longitude</label>
+              <input id="shop-longitude" name="shopLongitude" type="number" step="any" min="-180" max="180" value="73.3370129" required>
+            </div>
+          </div>
+          <p class="hint">Update the coordinates to move the checkout map marker to the exact shop location.</p>
+        </div>
+
+        <div class="settings-section">
+          <h3>Bank transfer and QR</h3>
+          <label class="setting-toggle"><input id="bank-transfer-enabled" name="bankTransferEnabled" type="checkbox"> Show bank / UPI transfer at checkout</label>
+          <div class="settings-grid">
+            <div>
+              <label for="bank-account-name">Account holder name</label>
+              <input id="bank-account-name" name="accountName" maxlength="100" autocomplete="off">
+            </div>
+            <div>
+              <label for="bank-name">Bank name</label>
+              <input id="bank-name" name="bankName" maxlength="100" autocomplete="off">
+            </div>
+            <div>
+              <label for="bank-account-number">Account number</label>
+              <input id="bank-account-number" name="accountNumber" maxlength="34" autocomplete="off">
+            </div>
+            <div>
+              <label for="bank-ifsc">IFSC</label>
+              <input id="bank-ifsc" name="ifsc" maxlength="11" autocapitalize="characters" autocomplete="off">
+            </div>
+            <div>
+              <label for="bank-upi-id">UPI ID (optional)</label>
+              <input id="bank-upi-id" name="upiId" maxlength="100" placeholder="name@bank">
+            </div>
+            <div class="settings-full">
+              <label for="bank-qr">Upload payment QR image (optional, max 500 KB)</label>
+              <input id="bank-qr" type="file" accept="image/*">
+              <div class="settings-logo-preview" id="bank-qr-preview-wrap" hidden>
+                <img id="bank-qr-preview" alt="Bank payment QR preview">
+              </div>
+              <button class="btn btn-outline small" id="remove-bank-qr" type="button">Remove QR image</button>
+            </div>
+          </div>
+          <p class="hint">Bank and UPI details are shown publicly to customers when enabled. Payments are manual and must be verified by the shop.</p>
+        </div>
+
+        <p class="hint" id="settings-updated"></p>
+        <button class="btn" type="submit">Save store settings</button>
+        <p class="msg" id="settings-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="admin-settings" id="admin-password-settings">
+      <h2>Change admin password</h2>
+      <p class="settings-intro">The new password is stored as a salted hash in this browser. Use HTTPS on your live site.</p>
+      <form id="admin-password-form" class="settings-form">
+        <div class="settings-section">
+          <div class="settings-grid">
+            <div>
+              <label for="current-admin-password">Current password</label>
+              <input id="current-admin-password" name="currentPassword" type="password" required autocomplete="current-password">
+            </div>
+            <div>
+              <label for="new-admin-password">New password</label>
+              <input id="new-admin-password" name="newPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+            </div>
+            <div>
+              <label for="confirm-admin-password">Confirm new password</label>
+              <input id="confirm-admin-password" name="confirmPassword" type="password" required minlength="8" maxlength="128" autocomplete="new-password">
+            </div>
+          </div>
+        </div>
+        <button class="btn" type="submit">Update admin password</button>
+        <p class="msg" id="admin-password-message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search by order ID, name, phone, city, pincode or product">
+      <select id="status-filter">
+        <option value="all">All statuses</option>
+        <option>New</option>
+        <option>Packed</option>
+        <option>Shipped</option>
+        <option>Delivered</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr><th>Order</th><th>Customer</th><th>Delivery</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="no-rows" hidden>No orders match your search.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="copy">© 2026 Unique Fashion Point. All rights reserved.</div>
+  </footer>
+
+  <script src="js/branding.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
